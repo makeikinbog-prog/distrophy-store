@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f0ec">
+<title>DISTROPHY.0SIZE — Japanese Archive Store</title>
+<style>
+:root{
+  --paper:#f0efeb;--ink:#111318;--blue:#6c8eaf;--blue2:#b8cddd;
+  --line:rgba(17,19,24,.23);--muted:#65676a;--card:rgba(255,255,255,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;
+ background-image:radial-gradient(ellipse at 75% 15%,rgba(126,157,190,.18),transparent 28%),
+ radial-gradient(ellipse at 10% 70%,rgba(126,157,190,.13),transparent 24%),
+ repeating-linear-gradient(0deg,rgba(0,0,0,.012) 0,rgba(0,0,0,.012) 1px,transparent 1px,transparent 4px)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1240px,calc(100% - 38px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:26px;position:sticky;top:0;background:rgba(240,239,235,.92);backdrop-filter:blur(14px);z-index:10}
+.brand{font-weight:950;font-size:clamp(20px,3vw,30px);letter-spacing:-1.5px;white-space:nowrap}
+.brand small{display:block;font-size:8px;letter-spacing:2px;font-weight:600;margin-top:3px}
+nav{display:flex;gap:24px;margin:auto;font-size:12px;font-weight:800;text-transform:uppercase}
+nav a{position:relative;padding:8px 0}
+nav a:after{content:"";position:absolute;left:0;bottom:2px;width:0;height:2px;background:var(--blue);transition:width .25s}
+nav a:hover:after{width:100%}
+.head-actions{display:flex;gap:12px;align-items:center}
+.icon-btn{border:1px solid var(--line);background:transparent;border-radius:50%;width:36px;height:36px;transition:.25s}
+.icon-btn:hover{background:var(--ink);color:white;transform:translateY(-3px) rotate(-5deg)}
+.telegram{font-size:11px;font-weight:800;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tgmark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:white;font-size:12px}
+.hero{min-height:360px;display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-copy{padding:42px 0;position:relative;z-index:2}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:800}
+.hero h1{font-size:clamp(42px,7vw,88px);line-height:.88;letter-spacing:-4px;margin:18px 0 16px;font-weight:1000}
+.hero p{font-family:Georgia,serif;font-style:italic;font-size:19px;color:#43464a}
+.primary{display:inline-flex;align-items:center;gap:18px;background:var(--ink);color:white;padding:14px 20px;border:0;border-radius:3px;font-weight:800;font-size:12px;transition:transform .25s,box-shadow .25s,background .25s}
+.primary:hover{transform:translateY(-4px);box-shadow:5px 6px 0 var(--blue);background:#222630}
+.hero-photo{height:340px;position:relative;align-self:stretch;background:linear-gradient(90deg,var(--paper),transparent 22%),url("assets/hero-woman.jpg") center 35%/cover;filter:grayscale(1) contrast(1.08)}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 55%,rgba(100,139,178,.32));mix-blend-mode:color}
+.star{position:absolute;color:var(--blue);font-size:68px;animation:float 6s ease-in-out infinite;z-index:2}
+.star.s1{top:25px;right:36%;}.star.s2{bottom:24px;left:4%;font-size:42px;animation-delay:-2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(12deg)}}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 24px}
+.category{height:104px;position:relative;overflow:hidden;border:1px solid var(--line);background:#d6d6d3;display:flex;align-items:end;padding:12px;color:white;font-size:14px;font-weight:900;text-transform:uppercase;isolation:isolate}
+.category:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 70%),var(--tile);background-size:cover;background-position:center;filter:grayscale(1);z-index:-2;transition:transform .5s}
+.category:after{content:"";position:absolute;inset:0;background:rgba(92,132,174,.14);z-index:-1}
+.category:hover:before{transform:scale(1.09)}
+.tools{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin:18px 0}
+.field{border:1px solid var(--line);background:rgba(255,255,255,.42);padding:12px 14px;min-width:0;border-radius:4px}
+.promo{display:flex;gap:8px}
+.promo input{flex:1;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,.45);padding:12px;border-radius:4px}
+.promo button{border:0;background:var(--ink);color:white;padding:0 18px;border-radius:4px;font-weight:800}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:22px;margin-bottom:44px}
+.filters{border:1px solid var(--line);background:var(--card);padding:16px;height:max-content}
+.filters h3{margin:0 0 18px;font-size:18px}
+.filter-group{border-top:1px solid var(--line);padding:14px 0}
+.filter-group strong{display:block;font-size:12px;margin-bottom:10px}
+.filter-group label{font-size:12px;display:inline-flex;gap:6px;align-items:center;margin:3px 8px 3px 0}
+.filter-group input[type=range]{width:100%;accent-color:var(--blue)}
+select{width:100%;padding:8px;border:1px solid var(--line);background:transparent}
+.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid transparent;background:rgba(0,0,0,.06);padding:10px 15px;border-radius:4px;font-size:12px;font-weight:800;transition:.2s}
+.tab.active,.tab:hover{background:var(--ink);color:white;transform:translateY(-2px)}
+.sort{margin-left:auto;border:0;background:transparent;font-size:12px}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.product{border:1px solid var(--line);background:var(--card);padding:9px;position:relative;transition:transform .3s,box-shadow .3s}
+.product:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,.1)}
+.product-img{height:230px;background:#d7d7d4;overflow:hidden;position:relative}
+.product-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .55s}
+.product:hover img{transform:scale(1.05)}
+.tag{position:absolute;top:10px;left:10px;background:var(--paper);padding:5px 8px;font-size:10px;font-weight:900}
+.heart{position:absolute;right:10px;top:8px;border:0;background:rgba(240,239,235,.85);border-radius:50%;width:30px;height:30px;font-size:17px}
+.heart.on{color:#5d83aa}
+.product h4{font-size:11px;margin:12px 0 4px;letter-spacing:.5px}
+.product p{font-size:12px;margin:0 0 8px;color:var(--muted)}
+.price{font-size:17px;font-weight:950}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0}
+.product button.add{width:100%;margin-top:10px;border:1px solid var(--ink);background:transparent;padding:10px;font-size:11px;font-weight:900;transition:.2s}
+.product button.add:hover{background:var(--ink);color:white}
+.detail{display:none;grid-template-columns:1fr 1fr;gap:28px;padding:24px 0 44px}
+.detail.show{display:grid}
+.detail-photo{min-height:460px;background:#d2d2d0 url("assets/boy-editorial.jpg") center/cover;filter:grayscale(1);position:relative}
+.detail-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 55%,rgba(95,139,184,.24))}
+.detail-info{padding:18px 0}
+.detail-info h2{font-size:42px;line-height:.95;margin:10px 0}
+.detail-price{font-size:26px;font-weight:950;margin:20px 0}
+.sizes{display:flex;gap:8px;margin:14px 0 20px}
+.sizes button{border:1px solid var(--line);background:transparent;padding:10px 15px}
+.sizes button.selected{background:var(--ink);color:white}
+.accordion{border-top:1px solid var(--line);padding:14px 0;font-size:13px}
+.accordion summary{cursor:pointer;font-weight:800}
+.detail-back{border:0;background:transparent;text-decoration:underline;padding:10px 0;font-weight:700}
+footer{border-top:1px solid var(--line);padding:28px 0 18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+footer h3{font-size:14px;margin:0 0 10px}
+footer p,footer a{font-size:12px;line-height:1.8;color:#4e5053}
+.footer-bottom{border-top:1px solid var(--line);padding:14px 0;font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.toast{position:fixed;left:20px;bottom:20px;background:var(--ink);color:white;padding:14px 18px;z-index:30;transform:translateY(130%);opacity:0;transition:.35s;box-shadow:5px 5px 0 var(--blue);font-size:13px}
+.toast.show{transform:translateY(0);opacity:1}
+.cart-count{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:50%;background:var(--blue);color:white;font-size:10px;margin-left:3px}
+@media(max-width:850px){
+ header{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0;gap:12px}
+ nav{order:3;width:100%;overflow:auto;gap:18px;padding:5px 0}
+ .telegram{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:34px 0 10px}.hero-photo{height:260px;background-position:center 25%}
+ .categories{grid-template-columns:repeat(2,1fr)}.category:last-child{grid-column:span 2}
+ .tools{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.filters{order:2}.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .detail{grid-template-columns:1fr}.detail-photo{min-height:360px}
+ footer{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+ .wrap{width:min(100% - 24px,1240px)}.hero h1{letter-spacing:-2px}
+ .products{grid-template-columns:1fr 1fr;gap:8px}.product-img{height:170px}
+ .product{padding:6px}.price{font-size:14px}
+ footer{grid-template-columns:1fr}.footer-bottom{gap:10px;flex-direction:column}
+ .sort{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#" onclick="showHome()">DISTROPHY.0SIZE<small>JAPANESE ARCHIVE STORE</small></a>
+  <nav><a href="#catalog">Каталог</a><a href="#brands">Бренды</a><a href="#about">О нас</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+  <div class="head-actions">
+    <a class="telegram" href="https://t.me/distrophyOsize" target="_blank"><span class="tgmark">➤</span>@DistrophyStore</a>
+    <button class="icon-btn" aria-label="Избранное" onclick="notify('Избранное пока пустое')">♡</button>
+    <button class="icon-btn" aria-label="Корзина" onclick="notify('В корзине: '+cart+' товара(ов)')">▢<span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main class="wrap" id="homeView">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">Rare pieces · Timeless style</div>
+      <h1>DISTROPHY.<br>0SIZE</h1>
+      <p>Japanese archive. Unusual silhouettes. Selected pieces.</p>
+      <a class="primary" href="#catalog">Перейти в каталог <span>→</span></a>
+    </div>
+    <div class="hero-photo" role="img" aria-label="Редакционный портрет девушки с голубыми акцентами"></div>
+    <span class="star s1">✦</span><span class="star s2">✶</span>
+  </section>
+
+  <section class="categories" aria-label="Категории">
+    <a class="category" href="#catalog" style="--tile:url('assets/archive-shirt.jpg')">Одежда →</a>
+    <a class="category" href="#catalog" style="--tile:url('assets/archive-jacket.jpg')">Обувь →</a>
+    <a class="category" href="#catalog" style="--tile:url('assets/archive-denim.jpg')">Аксессуары →</a>
+    <a class="category" href="#catalog" style="--tile:url('assets/boy-editorial.jpg')">Архив →</a>
+    <a class="category" href="#catalog" style="--tile:url('assets/hero-woman.jpg')">Бренды →</a>
+  </section>
+
+  <section class="tools">
+    <input class="field" id="search" placeholder="⌕  Поиск по товарам..." oninput="filterProducts()">
+    <div class="promo"><input id="promo" placeholder="✧  Промокод"><button onclick="applyPromo()">Применить</button></div>
+    <button class="field" onclick="notify('Сортировка будет доступна после загрузки каталога')">Сортировка ↕</button>
+  </section>
+
+  <section class="layout" id="catalog">
+    <aside class="filters">
+      <h3>Фильтры / FILTERS</h3>
+      <div class="filter-group"><strong>Цена</strong><input type="range" min="0" max="100000" value="100000" id="priceRange" oninput="document.getElementById('priceValue').textContent=this.value+' ₽';filterProducts()"><div class="note">До <span id="priceValue">100000 ₽</span></div></div>
+      <div class="filter-group"><strong>Размер</strong>
+        <div id="sizeFilters">
+          <label><input type="checkbox" value="S" onchange="filterProducts()">S</label><label><input type="checkbox" value="M" onchange="filterProducts()">M</label><label><input type="checkbox" value="L" onchange="filterProducts()">L</label><label><input type="checkbox" value="XL" onchange="filterProducts()">XL</label><label><input type="checkbox" value="Free" onchange="filterProducts()">Free</label>
+        </div>
+      </div>
+      <div class="filter-group"><strong>Состояние</strong><label><input type="checkbox" value="Новое" onchange="filterProducts()">Новое</label><br><label><input type="checkbox" value="Б/У" onchange="filterProducts()">Б/У</label></div>
+      <div class="filter-group"><strong>Бренд</strong><select id="brandFilter" onchange="filterProducts()"><option value="">Все бренды</option><option>Hysteric Glamour</option><option>Number (N)ine</option><option>L.G.B.</option></select></div>
+      <button class="field" style="width:100%" onclick="resetFilters()">Сбросить фильтры</button>
+    </aside>
+    <div>
+      <div class="tabs">
+        <button class="tab active" onclick="setTab(this,'Все')">Все товары</button>
+        <button class="tab" onclick="setTab(this,'Одежда')">Одежда</button>
+        <button class="tab" onclick="setTab(this,'Обувь')">Обувь</button>
+        <button class="tab" onclick="setTab(this,'Аксессуары')">Аксессуары</button>
+        <button class="tab" onclick="setTab(this,'Архив')">Архив</button>
+      </div>
+      <div class="products" id="products">
+        <article class="product" data-name="архивная футболка" data-price="0" data-size="M L" data-condition="Новое" data-brand="Hysteric Glamour" data-category="Одежда">
+          <div class="product-img"><img src="assets/archive-shirt.jpg" alt="Визуальный пример футболки"><span class="tag">ПРИМЕР ДИЗАЙНА</span><button class="heart" onclick="this.classList.toggle('on')">♡</button></div>
+          <h4>АРХИВНАЯ ПОЗИЦИЯ</h4><p>Футболка · фото-пример</p><div class="price">Цена уточняется</div><div class="note">Реальный товар и наличие добавим из канала.</div><button class="add" onclick="showDetail()">Подробнее</button>
+        </article>
+        <article class="product" data-name="архивная куртка" data-price="0" data-size="S M" data-condition="Б/У" data-brand="Number (N)ine" data-category="Одежда">
+          <div class="product-img"><img src="assets/archive-jacket.jpg" alt="Визуальный пример куртки"><span class="tag">ПРИМЕР ДИЗАЙНА</span><button class="heart" onclick="this.classList.toggle('on')">♡</button></div>
+          <h4>АРХИВНАЯ ПОЗИЦИЯ</h4><p>Куртка · фото-пример</p><div class="price">Цена уточняется</div><div class="note">Реальный товар и наличие добавим из канала.</div><button class="add" onclick="showDetail()">Подробнее</button>
+        </article>
+        <article class="product" data-name="архивный деним" data-price="0" data-size="M L" data-condition="Новое" data-brand="L.G.B." data-category="Архив">
+          <div class="product-img"><img src="assets/archive-denim.jpg" alt="Визуальный пример денима"><span class="tag">ПРИМЕР ДИЗАЙНА</span><button class="heart" onclick="this.classList.toggle('on')">♡</button></div>
+          <h4>АРХИВНАЯ ПОЗИЦИЯ</h4><p>Деним · фото-пример</p><div class="price">Цена уточняется</div><div class="note">Реальный товар и наличие добавим из канала.</div><button class="add" onclick="showDetail()">Подробнее</button>
+        </article>
+      </div>
+      <p class="note">Сейчас это демонстрационные карточки для проверки интерфейса, а не реальные предложения магазина.</p>
+    </div>
+  </section>
+</main>
+
+<section class="wrap detail" id="detailView">
+  <div class="detail-photo" aria-label="Редакционный портрет парня в японской streetwear-эстетике"></div>
+  <div class="detail-info">
+    <button class="detail-back" onclick="showHome()">← Назад в каталог</button>
+    <div class="kicker">EDITORIAL / ARCHIVE MOOD</div>
+    <h2>DISTROPHY.<br>0SIZE</h2>
+    <p>Отдельная страница товара с редакционным образом в той же чёрно-белой эстетике и голубыми акцентами.</p>
+    <div class="detail-price">Цена уточняется</div>
+    <strong>Выберите размер</strong>
+    <div class="sizes"><button onclick="selectSize(this)">S</button><button onclick="selectSize(this)">M</button><button onclick="selectSize(this)">L</button><button onclick="selectSize(this)">XL</button></div>
+    <button class="primary" onclick="notify('Демо: корзина подключается на следующем этапе')">Добавить в корзину →</button>
+    <details class="accordion"><summary>Описание</summary><p>Здесь появятся описание, состав, состояние и замеры конкретной вещи.</p></details>
+    <details class="accordion"><summary>Доставка</summary><p>Условия доставки будут добавлены после согласования с продавцом.</p></details>
+    <details class="accordion"><summary>Оплата</summary><p>Способы оплаты будут подключены отдельно.</p></details>
+  </div>
+</section>
+
+<footer class="wrap" id="contacts">
+  <div><h3>DISTROPHY.0SIZE</h3><p>Japanese archive store<br>Rare pieces. Timeless style.</p></div>
+  <div><h3>Контакты</h3><p>Почта: <a href="mailto:YOUR-EMAIL@example.com">добавить email продавца</a><br>Телефон: добавить номер<br>Telegram: <a href="https://t.me/distrophyOsize" target="_blank">@distrophyOsize</a></p></div>
+  <div id="about"><h3>О магазине</h3><p>Магазин японской и архивной одежды.<br><a href="https://t.me/distrophyOsize" target="_blank">Перейти в Telegram →</a></p><p id="delivery">Доставка и оплата: условия будут добавлены.</p></div>
+</footer>
+<div class="wrap footer-bottom"><span>© DISTROPHY.0SIZE</span><span>Политика конфиденциальности · Доставка и возврат</span></div>
+<div class="toast" id="toast"></div>
+<script>
+let cart=0, activeCategory='Все', toastTimer;
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function applyPromo(){const p=document.getElementById('promo').value.trim();notify(p?'Промокод будет проверяться после подключения системы скидок':'Введите промокод')}
+function setTab(btn,cat){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');activeCategory=cat;filterProducts()}
+function filterProducts(){
+ const q=document.getElementById('search').value.toLowerCase(),max=+document.getElementById('priceRange').value;
+ const sizes=[...document.querySelectorAll('#sizeFilters input:checked')].map(x=>x.value);
+ const states=[...document.querySelectorAll('.filter-group:nth-of-type(3) input:checked')].map(x=>x.value);
+ const brand=document.getElementById('brandFilter').value;
+ document.querySelectorAll('.product').forEach(p=>{
+  const okName=p.dataset.name.includes(q),okPrice=+p.dataset.price<=max,okCat=activeCategory==='Все'||p.dataset.category===activeCategory,
+  okSize=!sizes.length||sizes.some(s=>p.dataset.size.split(' ').includes(s)),okState=!states.length||states.includes(p.dataset.condition),okBrand=!brand||p.dataset.brand===brand;
+  p.style.display=okName&&okPrice&&okCat&&okSize&&okState&&okBrand?'':'none';
+ });
+}
+function resetFilters(){document.querySelectorAll('.filters input[type=checkbox]').forEach(x=>x.checked=false);document.getElementById('priceRange').value=100000;document.getElementById('priceValue').textContent='100000 ₽';document.getElementById('brandFilter').value='';document.getElementById('search').value='';activeCategory='Все';document.querySelectorAll('.tab').forEach((x,i)=>x.classList.toggle('active',i===0));filterProducts()}
+function showHome(){document.getElementById('homeView').style.display='block';document.getElementById('detailView').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})}
+function showDetail(){document.getElementById('homeView').style.display='none';document.getElementById('detailView').classList.add('show');window.scrollTo({top:0,behavior:'smooth'})}
+function selectSize(btn){document.querySelectorAll('.sizes button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')}
+document.querySelectorAll('.product').forEach(p=>p.addEventListener('dblclick',showDetail));
+</script>
+</body></html>
