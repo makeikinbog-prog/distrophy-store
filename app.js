@@ -171,9 +171,7 @@ async function syncCatalogFromServer(){
  }catch(err){console.warn('DISTROPHY catalog sync:',err.message)}
 }
 function revealAdminEntry(){
- // Показываем вход в панель всем пользователям Mini App.
- // Реальная защита остаётся на сервере: admin endpoints проверяют Telegram initData и allowlist.
- if(!tg?.initData) return;
+ // Показываем ссылку на вход в админ-панель; доступ к данным проверяет сервер.
  const host=document.querySelector('.header-actions');
  if(!host || host.querySelector('.admin-entry')) return;
  const link=document.createElement('a');
