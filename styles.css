@@ -1361,3 +1361,183 @@ textarea,
     font-size: 11px;
   }
 }
+
+/* DISTROPHY — PRODUCT GALLERY AND COLOR FIX */
+
+/* Категории — цветные фотографии */
+.category img {
+  filter: none !important;
+  opacity: 1;
+}
+
+/* Светлая тема — цветные фотографии главного экрана и About */
+:root[data-theme="light"] .hero-visual img,
+:root[data-theme="light"] .editorial-photo img {
+  filter: none !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] .hero-visual img,
+  :root[data-theme="auto"] .editorial-photo img {
+    filter: none !important;
+  }
+}
+
+/* Галерея товара */
+.modal-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+  gap: 0;
+}
+
+.modal-main-image {
+  display: block;
+  width: 100%;
+  height: min(55dvh, 540px);
+  max-height: 540px;
+  min-height: 180px;
+  object-fit: contain;
+  flex: 0 1 auto;
+}
+
+.modal-thumbs {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 12px;
+  gap: 8px;
+  background: var(--surface);
+}
+
+.modal-thumb {
+  position: relative;
+  display: block;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 76px;
+  overflow: hidden;
+}
+
+.modal-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-info {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  max-height: none;
+  overflow: visible;
+  padding: 24px;
+  background: var(--surface);
+}
+
+.modal-info h3 {
+  position: relative;
+  display: block;
+  margin: 14px 0 10px;
+  max-width: 100%;
+  font-family: var(--sans);
+  font-size: clamp(20px, 5vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+
+.modal-info .eyebrow {
+  display: block;
+  margin-top: 8px;
+}
+
+.modal-price {
+  display: block;
+  margin: 18px 0;
+}
+
+.modal-info p {
+  display: block;
+  margin: 16px 0;
+  line-height: 1.7;
+}
+
+.spec-list {
+  display: block;
+  width: 100%;
+  margin: 22px 0;
+}
+
+.modal-info .primary-btn,
+.modal-info .secondary-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+}
+
+/* Телефоны */
+@media (max-width: 600px) {
+  .modal {
+    padding: 8px;
+    align-items: center;
+  }
+
+  .modal-card {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    max-height: 94dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .modal-gallery {
+    display: flex;
+    height: auto;
+    min-height: 0;
+  }
+
+  .modal-main-image {
+    width: 100%;
+    height: 43dvh;
+    min-height: 190px;
+    max-height: 390px;
+    object-fit: contain;
+  }
+
+  .modal-thumbs {
+    padding: 9px 12px;
+  }
+
+  .modal-info {
+    padding: 20px 16px 24px;
+  }
+
+  .modal-info h3 {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+}
