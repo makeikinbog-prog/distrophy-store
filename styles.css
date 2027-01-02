@@ -1541,3 +1541,28 @@ textarea,
     line-height: 1.25;
   }
 }
+
+/* ALL PRODUCT PHOTOS — FULL COLOR */
+
+.product img,
+.product-card img,
+.product-image img,
+.product-grid img,
+.modal img,
+.modal-gallery img,
+.modal-main-image,
+.modal-thumb img,
+.category img,
+.hero-visual img,
+.editorial-photo img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Цветные фотографии во всех темах */
+.product,
+.product-card,
+.product-image {
+  filter: none !important;
+}
