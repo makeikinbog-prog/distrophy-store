@@ -65,10 +65,6 @@ body {
   transition: background-color .25s, color .25s;
 }
 
-h1, h2, h3, p, a, span, button, input, select, textarea {
-  font-family: inherit;
-}
-
 button, input, select {
   font: inherit;
 }
@@ -570,10 +566,10 @@ img {
 }
 
 .footer-links a {
+  display: block;
   color: var(--muted);
-  font: 10px var(--mono);
-  letter-spacing: .08em;
-  transition: color .2s;
+  font: 9px var(--mono);
+  letter-spacing: .1em;
 }
 
 .footer-bottom {
@@ -593,7 +589,7 @@ img {
   display: none;
 }
 
-/* OVERLAY AND DRAWER */
+/* DRAWER AND OVERLAY */
 
 .overlay {
   position: fixed;
@@ -605,8 +601,7 @@ img {
   transition: .25s;
 }
 
-.overlay.active,
-.overlay.open {
+.overlay.active {
   opacity: 1;
   visibility: visible;
 }
@@ -697,8 +692,6 @@ img {
   overflow: auto;
   background: var(--surface);
   color: var(--ink);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
 }
 
 .toast {
@@ -836,6 +829,11 @@ img {
   text-align: center;
   font: 10px var(--mono);
   letter-spacing: .08em;
+}
+
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
 }
 
 .admin-entry {
@@ -1162,12 +1160,9 @@ img {
 
   .footer-links {
     flex-direction: column;
+    align-items: flex-start;
     gap: 26px;
     width: 100%;
-  }
-
-  .footer-group {
-    gap: 12px;
   }
 
   .footer-bottom {
@@ -1182,7 +1177,7 @@ img {
     bottom: 0;
     display: grid;
     grid-template-columns: repeat(4,1fr);
-    padding: 12px 5px max(12px, env(safe-area-inset-bottom));
+    padding: 8px 5px max(8px, env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--bg) 96%, transparent);
     border-top: 1px solid var(--line);
     backdrop-filter: blur(16px);
@@ -1192,7 +1187,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 30px;
+    min-height: 32px;
     border: 0;
     background: transparent;
     color: var(--muted);
@@ -1209,6 +1204,7 @@ img {
   }
 
   .modal-card {
+    display: grid;
     grid-template-columns: 1fr;
     max-height: 92dvh;
   }
