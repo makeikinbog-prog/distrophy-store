@@ -1238,3 +1238,126 @@ img {
     animation-duration: .01ms !important;
   }
 }
+
+/* DISTROPHY — TYPOGRAPHY AND PRODUCT LAYOUT FIX */
+
+:root {
+  --sans: "Manrope", Arial, sans-serif;
+  --mono: "DM Mono", monospace;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+.brand,
+.footer-brand,
+.hero h1,
+.section-title,
+.editorial-copy h2,
+.product-name,
+.product-info {
+  font-family: "Manrope", Arial, sans-serif !important;
+}
+
+.desktop-nav,
+.header-actions button,
+.section-index,
+.hero-meta,
+.hero-link,
+.filter,
+.search-sort input,
+.search-sort select,
+.product-tag,
+.product-sub,
+.product-price,
+.status-ribbon,
+.mobile-nav button,
+.footer-links a,
+.footer-links small,
+.footer-bottom {
+  font-family: "DM Mono", monospace !important;
+}
+
+.hero h1,
+.section-title,
+.editorial-copy h2 {
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.product {
+  min-width: 0;
+  background: transparent;
+}
+
+.product-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.product-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding: 11px 2px 0;
+}
+
+.product-name {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.product-sub {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.product-price {
+  padding-top: 1px;
+  color: var(--ink);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.product-tag {
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.footer-links > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .product-info {
+    display: block;
+  }
+
+  .product-price {
+    margin-top: 7px;
+  }
+
+  .product-name {
+    font-size: 11px;
+  }
+}
