@@ -1577,3 +1577,23 @@ textarea,
 [data-theme="light"] .editorial-photo img {
     filter: none !important;
 }
+/* Выравнивание цен товаров по одной линии */
+.product {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-info {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    min-height: 100px;
+}
+
+.product-price {
+    display: block;
+    margin-top: auto !important;
+    padding-top: 12px;
+}
