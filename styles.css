@@ -1566,3 +1566,14 @@ textarea,
 .product-image {
   filter: none !important;
 }
+/* Чёрно-белые редакционные фото только в тёмной теме */
+[data-theme="dark"] .hero-visual img,
+[data-theme="dark"] .editorial-photo img {
+    filter: grayscale(100%) !important;
+}
+
+/* В светлой теме фотографии остаются цветными */
+[data-theme="light"] .hero-visual img,
+[data-theme="light"] .editorial-photo img {
+    filter: none !important;
+}
