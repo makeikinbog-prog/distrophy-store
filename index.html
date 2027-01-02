@@ -12,7 +12,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -31,7 +31,7 @@
 
     <div class="header-actions">
       <button class="icon-btn" id="favoritesTop" aria-label="Избранное">
-        ♡<span class="count" id="favCount">0</span>
+        SAVED <span class="count" id="favCount">0</span>
       </button>
 
       <button class="bag-btn" id="cartTop">
@@ -41,7 +41,6 @@
   </header>
 
   <main id="top">
-
     <section class="hero">
       <div class="hero-copy">
         <h1>DISTRO<span>PHY.</span>0SIZE</h1>
@@ -74,7 +73,7 @@
           <img src="archive-jacket.jpg" alt="Outerwear">
           <span class="category-label">
             <strong>OUTERWEAR</strong>
-            <small>01 ↗</small>
+            <small>01</small>
           </span>
         </button>
 
@@ -82,7 +81,7 @@
           <img src="archive-shirt.jpg" alt="Tops">
           <span class="category-label">
             <strong>TOPS</strong>
-            <small>02 ↗</small>
+            <small>02</small>
           </span>
         </button>
 
@@ -90,7 +89,7 @@
           <img src="archive-denim.jpg" alt="Bottoms">
           <span class="category-label">
             <strong>BOTTOMS</strong>
-            <small>03 ↗</small>
+            <small>03</small>
           </span>
         </button>
       </div>
@@ -102,7 +101,6 @@
           <div class="section-index">02 / CATALOG</div>
           <h2 class="section-title">ALL PIECES</h2>
         </div>
-
         <div class="section-index" id="itemCount">0 ITEMS</div>
       </div>
 
@@ -141,7 +139,7 @@
       <div class="editorial-copy">
         <div class="section-index">03 / ABOUT</div>
 
-        <h2> DISTROPHY.<br>0SIZE </h2>
+        <h2>DISTROPHY.<br>0SIZE</h2>
 
         <p>
           Подборка японских и архивных брендов:
@@ -156,26 +154,23 @@
         </p>
       </div>
     </section>
-
   </main>
 
   <footer class="footer" id="contacts">
     <div class="footer-top">
-
       <div>
         <div class="footer-brand">DISTROPHY.0SIZE</div>
       </div>
 
       <div class="footer-links">
-
-        <div>
+        <div class="footer-group">
           <small>CATALOG</small>
           <a href="#catalog">All pieces</a>
           <a href="#categories">Categories</a>
           <a href="#about">About</a>
         </div>
 
-        <div>
+        <div class="footer-group">
           <small>CONTACTS</small>
           <a href="https://t.me/DistrophyStoreBot" target="_blank" rel="noopener">
             Telegram
@@ -190,7 +185,6 @@
             Contact seller
           </a>
         </div>
-
       </div>
     </div>
 
@@ -200,11 +194,11 @@
     </div>
   </footer>
 
-  <nav class="mobile-nav">
-    <button data-go="top"><span>⌂</span>HOME</button>
-    <button data-go="catalog"><span>⌕</span>SHOP</button>
-    <button id="favoritesBottom"><span>♡</span>SAVED</button>
-    <button id="cartBottom"><span>▢</span>BAG</button>
+  <nav class="mobile-nav" aria-label="Нижняя навигация">
+    <button data-go="top">HOME</button>
+    <button data-go="catalog">SHOP</button>
+    <button id="favoritesBottom">SAVED</button>
+    <button id="cartBottom">BAG</button>
   </nav>
 
   <div class="overlay" id="overlay"></div>
@@ -223,7 +217,7 @@
     </div>
 
     <button class="primary-btn" id="checkoutBtn">
-      CONTINUE TO CHECKOUT ↗
+      CONTINUE TO CHECKOUT
     </button>
 
     <p class="muted-note">
